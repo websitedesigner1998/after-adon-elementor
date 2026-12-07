@@ -1,0 +1,201 @@
+/* After Form Text Box - retains the original After-Form selectors and behavior */
+.after-form-text-box,
+.aae-after-form-text-box {
+    display: block;
+    box-sizing: border-box;
+    width: 400px;
+    max-width: 100%;
+    margin: 0;
+    padding: 12px 14px;
+    border: 1px solid #dcdfe4;
+    border-radius: 8px;
+    background-color: #fff;
+    font-family: inherit;
+    font-size: 15px;
+    line-height: 1.6;
+    outline: none;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+textarea.after-form-text-box,
+textarea.aae-after-form-text-box {
+    resize: both;
+    overflow: auto;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+    /* Reduce the intrinsic one-line height so a 30px minimum can take effect. */
+    padding-top: 3px;
+    padding-bottom: 3px;
+    line-height: 1.2;
+}
+textarea.aae-after-form-textarea.is-fixed-size {
+    resize: none;
+}
+.after-form-text-box:focus,
+.aae-after-form-text-box:focus {
+    border-color: #2271b1;
+    box-shadow: 0 0 0 2px rgba(34,113,177,.12);
+}
+.aae-after-form-number {
+    appearance: auto;
+    min-height: 44px;
+}
+.aae-after-form-secret-wrap {
+    position: relative;
+    display: block;
+    box-sizing: border-box;
+    width: 400px;
+    max-width: 100%;
+    margin: 0;
+}
+.aae-after-form-secret-wrap .aae-after-form-text-box {
+    width: 100% !important;
+    max-width: 100%;
+    padding-right: 48px;
+}
+.aae-secret-toggle {
+    position: absolute;
+    right: 8px;
+    left: auto;
+    top: 50%;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border: 0;
+    border-radius: 4px;
+    padding: 5px;
+    background: transparent;
+    color: #555;
+    cursor: pointer;
+    z-index: 2;
+}
+.aae-secret-toggle svg {
+    display: block;
+    width: 20px;
+    height: 20px;
+}
+.aae-secret-toggle .aae-eye-closed {
+    display: none;
+}
+.aae-secret-toggle.is-visible .aae-eye-open {
+    display: none;
+}
+.aae-secret-toggle.is-visible .aae-eye-closed {
+    display: block;
+}
+/* Protect the eye icon from theme / page (e.g. login page) button and SVG styles. */
+.aae-after-form-secret-wrap .aae-secret-toggle {
+    color: #555 !important;
+    background: transparent !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px !important;
+    padding: 5px !important;
+    margin: 0 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    line-height: 1 !important;
+    text-indent: 0 !important;
+    overflow: visible !important;
+}
+.aae-after-form-secret-wrap .aae-secret-toggle svg {
+    width: 20px !important;
+    height: 20px !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    fill: none !important;
+    stroke: currentColor !important;
+    color: inherit !important;
+}
+.aae-after-form-secret-wrap .aae-secret-toggle svg path,
+.aae-after-form-secret-wrap .aae-secret-toggle svg circle {
+    fill: none !important;
+    stroke: currentColor !important;
+}
+.aae-after-form-secret-wrap .aae-secret-toggle .aae-eye-open {
+    display: block !important;
+}
+.aae-after-form-secret-wrap .aae-secret-toggle .aae-eye-closed {
+    display: none !important;
+}
+.aae-after-form-secret-wrap .aae-secret-toggle.is-visible .aae-eye-open {
+    display: none !important;
+}
+.aae-after-form-secret-wrap .aae-secret-toggle.is-visible .aae-eye-closed {
+    display: block !important;
+}
+.aae-secret-toggle:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+.aae-after-form-email.aae-input-invalid,
+.aae-after-form-mobile.aae-input-invalid {
+    border-color: #dc3232 !important;
+    box-shadow: 0 0 0 1px rgba(220,50,50,.12) !important;
+}
+
+/* After Form Check Box */
+.aae-checkbox-widget {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    cursor: pointer;
+    vertical-align: middle;
+}
+.aae-checkbox-widget:has(.aae-checkbox-input:disabled) {
+    cursor: not-allowed;
+}
+.aae-checkbox-input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0,0,0,0);
+}
+.aae-checkbox-mark {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    border: 1px solid #9ca3af;
+    border-radius: 4px;
+    background: #fff;
+    color: #fff;
+    transition: background-color .15s ease, border-color .15s ease;
+}
+.aae-checkbox-mark i,
+.aae-checkbox-mark svg {
+    opacity: 0;
+    color: inherit;
+}
+.aae-checkbox-mark svg,
+.aae-checkbox-mark svg path {
+    fill: currentColor;
+}
+.aae-checkbox-input:checked + .aae-checkbox-mark {
+    background: #2271b1;
+    border-color: #2271b1;
+}
+.aae-checkbox-input:checked + .aae-checkbox-mark i,
+.aae-checkbox-input:checked + .aae-checkbox-mark svg {
+    opacity: 1;
+}
+.aae-checkbox-input:focus-visible + .aae-checkbox-mark {
+    outline: 2px solid #2271b1;
+    outline-offset: 2px;
+}
+.aae-checkbox-input:disabled + .aae-checkbox-mark {
+    opacity: .75;
+}
+.aae-checkbox-label {
+    line-height: 1.4;
+}
